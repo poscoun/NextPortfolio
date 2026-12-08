@@ -24,18 +24,15 @@ export default function Hero() {
                     <p className="mb-8 text-xl text-center leading-relaxed">
                         {advice.message}
                     </p>
-                    <p className="mb-8 text-base text-center leading-relaxed">
-                    - {advice.author} -
-                        <br className="hidden lg:inline-block"/>
-                        <p className="mb-8 text-sm text-center leading-relaxed">{advice.authorProfile}</p>
+                    <p className="mb-2 text-base text-center leading-relaxed">
+                        - {advice.author} -
                     </p>
+                    <p className="mb-8 text-sm text-center leading-relaxed">{advice.authorProfile}</p>
                 </div>
 
                 <div className="w-full flex justify-center">
-                    <Link href="/projects" legacyBehavior>
-                        <a className="btn-project">
-                            프로젝트 보러가기
-                        </a>
+                    <Link href="/projects" className="btn-project">
+                        프로젝트 보러가기
                     </Link>
                 </div>
             </div>

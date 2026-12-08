@@ -3,72 +3,69 @@ import { DATABASE_ID, TOKEN } from "@/config";
 import Head from "next/head";
 import ProjectItem from "@/components/projects/project-item";
 
-export default function Projects({projects}) {
-
-    console.log(projects)
+export default function Projects({ projects }) {
 
     return (
-        <Layout >
-            <div className="flex flex-col items-center justify-center min-h-screen px-3 mb-10">
-                <Head>
-                    <title>전진영 포트폴리오</title>
-                    <meta name="description" content="매일매일 성장하는 개발자" />
-                    <link rel="icon" href="/favicon.ico" />
-                </Head>
-                <h1 className="text-4xl font-bold sm:text-6xl">
-                    총 프로젝트 :
-                    <span className="pl-4 text-blue-500">{projects.results.length}</span>
-                </h1>
+        <Layout>
+            <Head>
+                <title>전진영 | 프로젝트</title>
+                <meta name="description" content="직접 기획하고 개발한 프로젝트 목록" />
+                <link rel="icon" href="/favicon.ico" />
+            </Head>
 
-                <div className="grid grid-cols-1 gap-8 p-12 m-4 md:grid-cols-2">
-                    {projects.results.map((aProject) => (
-                        <ProjectItem key={aProject.id} data={aProject}/>
-                    ))}
-                </div>
+            <div className="max-w-6xl min-h-screen px-5 pt-10 pb-20 mx-auto">
+                <header className="mb-10 text-center">
+                    <span className="text-xs font-semibold tracking-widest text-indigo-500 uppercase">Projects</span>
+                    <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
+                        프로젝트 <span className="text-indigo-500">{projects.length}</span>
+                    </h1>
+                    <p className="mt-2 text-sm">최근 작업 순으로 정리했습니다. 카드를 누르면 실제 서비스로 이동합니다.</p>
+                </header>
+
+                {projects.length === 0 ? (
+                    <p className="py-20 text-center">프로젝트를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.</p>
+                ) : (
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                        {projects.map((aProject) => (
+                            <ProjectItem key={aProject.id} data={aProject} />
+                        ))}
+                    </div>
+                )}
             </div>
         </Layout>
     );
 }
 
-
-// 빌드 타임에 호출
-// export async function getStaticProps() {
-
-// 각 요청 때마다 호출
+// 각 요청 때마다 Notion DB 조회 (Notion에서 수정하면 새로고침만으로 반영)
 export async function getServerSideProps() {
 
     const options = {
         method: 'POST',
         headers: {
-          'accept': 'application/json',
-          'Notion-Version': '2022-02-22',
-          'Content-Type': 'application/json',
-          'authorization': `Bearer ${TOKEN}`
+            'accept': 'application/json',
+            'Notion-Version': '2022-02-22',
+            'Content-Type': 'application/json',
+            'authorization': `Bearer ${TOKEN}`
         },
         body: JSON.stringify({
-            sorts: [
-                {
-                    "property": "Name",
-                    "direction": "ascending"
-                }
-            ],
+            // 최근 작업이 위로 오도록 시작일 내림차순
+            sorts: [{ property: "Date", direction: "descending" }],
             page_size: 100
         })
-      };
+    };
 
-    const res = await fetch(`https://api.notion.com/v1/databases/${DATABASE_ID}/query`, options)
+    try {
+        const res = await fetch(`https://api.notion.com/v1/databases/${DATABASE_ID}/query`, options)
 
-    const projects = await res.json()
+        if (!res.ok) {
+            console.error(`Notion API error: ${res.status} ${res.statusText}`)
+            return { props: { projects: [] } }
+        }
 
-    const projectNames = projects.results.map((aProject) =>(
-        aProject.properties.Name.title[0].plain_text
-    ))
-
-    console.log(`projectNames : ${projectNames}`);
-
-    return {
-      props: {projects}, // will be passed to the page component as props
-      // getStaticProps() 메소드를 사용한다면 revalidate 로 데이터 변경시 갱신가능!
-      // revalidate: 1 // 데이터 변경이 있으면 갱신 1초 마다
+        const data = await res.json()
+        return { props: { projects: data.results ?? [] } }
+    } catch (err) {
+        console.error('Notion projects query failed:', err)
+        return { props: { projects: [] } }
     }
 }
