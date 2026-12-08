@@ -1,7 +1,7 @@
 # 전진영 포트폴리오
 
 개발자 전진영의 개인 포트폴리오 웹사이트입니다.  
-Notion을 CMS로 활용하여 자기소개서, 경력기술서, 프로젝트 목록을 관리합니다.
+Notion을 CMS로 활용하여 경력기술서, 프로젝트 목록을 관리합니다.
 
 ---
 
@@ -22,7 +22,7 @@ Notion을 CMS로 활용하여 자기소개서, 경력기술서, 프로젝트 목
 
 - **홈**: Lottie 애니메이션이 포함된 히어로 섹션
 - **프로젝트**: Notion 데이터베이스 기반 프로젝트 목록
-- **자기소개**: 자기소개서 / 경력기술서 탭 전환 뷰 (Notion 페이지 렌더링)
+- **경력기술서** (`/career`): Notion 경력기술서 페이지 렌더링 (예전 `/about-me` 주소는 리디렉트)
 - **다크모드**: 시스템 설정 연동 토글 지원
 
 ---
@@ -43,7 +43,7 @@ src/
 │   └── dark-mode-toggle-button.js
 ├── pages/
 │   ├── index.js
-│   ├── about-me.js
+│   ├── career.js
 │   └── projects.js
 ├── config/
 │   └── index.js                      # 환경변수 참조
@@ -62,8 +62,7 @@ src/
 ```env
 NOTION_TOKEN=         # Notion Integration 토큰
 NOTION_DATABASE_ID=   # 프로젝트 데이터베이스 ID
-RESUME_PAGE_ID=       # 자기소개서 페이지 ID
-CAREER_PAGE_ID=       # 경력기술서 페이지 ID
+NOTION_CAREER_PAGE_ID= # 경력기술서 페이지 ID
 ```
 
 ---
