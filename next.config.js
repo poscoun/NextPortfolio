@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // 예전 자기소개 페이지 주소로 들어오면 경력기술서로 이동
+  async redirects() {
+    return [{ source: '/about-me', destination: '/career', permanent: true }]
+  },
   images: {
     domains: [
       'www.notion.so',

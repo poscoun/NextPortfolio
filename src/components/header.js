@@ -5,7 +5,7 @@ import DarkModeToggleButton from "./dark-mode-toggle-button"
 const NAV_ITEMS = [
     { href: "/", label: "홈" },
     { href: "/projects", label: "프로젝트" },
-    { href: "/about-me", label: "자기소개" },
+    { href: "/career", label: "경력기술서" },
 ]
 
 export default function Header() {
