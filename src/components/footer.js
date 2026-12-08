@@ -1,49 +1,44 @@
 import Link from "next/link"
 
+const SOCIAL_LINKS = [
+    {
+        href: "https://github.com/poscoun",
+        label: "GitHub",
+        icon: (
+            <path fill="currentColor" d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z" />
+        ),
+    },
+    {
+        href: "https://www.instagram.com/cheat_life_365/",
+        label: "Instagram",
+        icon: (
+            <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
+            </g>
+        ),
+    },
+]
+
 export default function Footer() {
     return (
-        <>
-            <footer className="body-font">
+        <footer className="body-font">
+            <div className="container px-5 py-6 mx-auto flex items-center sm:flex-row flex-col">
 
-            <div className="">
-                <div className="container px-5 py-6 mx-auto flex items-center sm:flex-row flex-col">
-
-                <Link href="/" legacyBehavior>
-                    <a className="flex title-font font-medium items-center md:justify-start justify-center text-gray-900">
-                        <span className="ml-3 text-xl">개발자 전진영</span>
-                    </a>
+                <Link href="/" className="font-bold text-slate-900 dark:text-white hover:text-slate-900">
+                    개발자 전진영
                 </Link>
 
-                <p className="text-sm text-gray-500 sm:ml-6 sm:mt-0 mt-4">© 포트폴리오
-                    {/* <a href="https://twitter.com/knyttneve" rel="noopener noreferrer" className="text-gray-600 ml-1" target="_blank"></a> */}
-                </p>
-                <span className="inline-flex sm:ml-auto sm:mt-0 mt-4 justify-center sm:justify-start">
-                    <a className="text-gray-500">
-                    <svg fill="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-5 h-5" viewBox="0 0 24 24">
-                        <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
-                    </svg>
-                    </a>
-                    <a className="ml-3 text-gray-500">
-                    <svg fill="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-5 h-5" viewBox="0 0 24 24">
-                        <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path>
-                    </svg>
-                    </a>
-                    <a href="https://www.instagram.com/cheat_life_365/" rel="noopener noreferrer nofollow" className="ml-3 text-gray-500" target="_blank">
-                    <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-5 h-5" viewBox="0 0 24 24">
-                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
-                    </svg>
-                    </a>
-                    <a className="ml-3 text-gray-500">
-                    <svg fill="currentColor" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="0" className="w-5 h-5" viewBox="0 0 24 24">
-                        <path stroke="none" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
-                        <circle cx="4" cy="4" r="2" stroke="none"></circle>
-                    </svg>
-                    </a>
+                <p className="text-sm sm:ml-6 sm:mt-0 mt-3">© {new Date().getFullYear()} 전진영 포트폴리오</p>
+
+                <span className="inline-flex gap-4 sm:ml-auto sm:mt-0 mt-3 justify-center sm:justify-start">
+                    {SOCIAL_LINKS.map(({ href, label, icon }) => (
+                        <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                            <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>
+                        </a>
+                    ))}
                 </span>
-                </div>
             </div>
-            </footer>
-        </>
+        </footer>
     )
 }

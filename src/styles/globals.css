@@ -6,6 +6,7 @@
 html {
     font-family: 'Nanum Gothic', sans-serif;
     font-size: 15pt;
+    word-break: keep-all; /* 한글 단어 중간 줄바꿈 방지 */
 }
 
 .bg-primary {
@@ -17,15 +18,23 @@ html {
 }
 
 .project-card {
-    @apply flex  flex-col m-3 rounded-xl w-full
-            transition duration-300 transform border border-gray-300
-            hover:scale-105
-            hover:shadow-lg
-            dark:border-gray-200/50
-            
-            hover:text-blue-600
+    @apply flex flex-col h-full rounded-xl bg-white overflow-hidden
+            border border-slate-200 shadow-sm
+            transition duration-300
+            hover:-translate-y-1 hover:shadow-lg
+            dark:bg-slate-800 dark:border-slate-600
 }
 
+.card-link {
+    @apply inline-flex items-center px-3 py-1.5 text-sm rounded-md
+            border border-slate-300 text-slate-600 hover:bg-slate-100 hover:text-slate-900
+            dark:border-slate-500 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white
+}
+
+.card-link-primary {
+    @apply border-indigo-500 bg-indigo-500 text-white hover:bg-indigo-600 hover:text-white
+            dark:border-indigo-500 dark:text-white dark:hover:bg-indigo-400
+}
 
 h1, h2, h3, h4, h5, h6 {
     @apply text-slate-900 dark:text-white

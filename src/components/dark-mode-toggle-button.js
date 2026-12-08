@@ -17,8 +17,9 @@ export default function DarkModeToggleButton() {
                 dark:text-slate-400
                 dark:hover:bg-slate-700
                 dark:hover:text-yellow-300
-                rounded text-base mt-4 md:mt-0"
+                rounded text-base"
                 type="button"
+                aria-label="다크 모드 전환"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             >
                 
